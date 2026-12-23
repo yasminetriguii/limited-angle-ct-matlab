@@ -1,0 +1,14 @@
+function cfg = defaultConfig()
+%DEFAULTCONFIG Reconstruction settings, selected on the teaching phantoms only.
+cfg.lambda    = 0.03;          % TV weight per view and per mm
+cfg.ratio     = 1;             % penalty along the beam / across the beam
+cfg.gamma     = [0 0.1 0.2];   % concave penalty per view and per mm^2
+cfg.iters     = 400;           % PDHG iterations per pass, coarse grid
+cfg.tol       = 1e-4;          % relative change that ends a pass
+cfg.viewStep  = 2;             % use every second view (1 degree spacing)
+cfg.fine      = true;          % refine at full resolution
+cfg.fineIters = 200;
+cfg.useDisc   = true;          % restrict unknowns to the fitted disc
+cfg.useBH     = true;          % linearise the detector response
+cfg.wR        = 100;           % weight of the radius prior in the disc fit
+end
