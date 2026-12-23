@@ -60,7 +60,7 @@ the choice between uniform and photon-statistics weights.
 ## 7. Lost session
 
 The lab session restarted during the second search and took the results with it. Long runs now go through `runTasks`,
-which saves every finished task and resumes from the saved file.
+which saves finished tasks and resumes from the saved file.
 
 ## 8. Second parameter search and convergence check
 
@@ -81,3 +81,31 @@ own to within 0.007 at every level, which confirms that both the baseline and th
 
 The distance from each true hole edge to the reconstructed one was grouped by edge orientation. 96% of the boundary is within
 0.5 mm where a measured ray is tangent to it. This falls steadily to 18% for orientations 60 to 75 degrees away from the measured range.
+
+## 11. Two more interruptions
+
+* The project drive went offline during the ablation run and left a cache file of zero bytes. `runTasks` now writes to a temporary file and
+  swaps it in after a complete write. Work moved to a local copy, with results copied back.
+* MATLAB then stopped while 20 full-resolution problems ran at once. One projector at 512 resolution takes 1 to 2 GB, so memory is the
+  likely cause. The remaining 45 tasks were resumed from the cache with 10 workers and finished without trouble.
+
+## 12. Ablation and robustness
+
+* Removing the beam-hardening curve costs 0.82 points of 21. Removing the disc constraint costs 0.43.
+* Direction weighting and the concave penalty matter only at 30 degrees. For arcs from 90 to 40 degrees the concave penalty lowers the score
+  slightly, by up to 0.027. This differs from the teaching phantoms, where it helped on average. The configuration was not changed in response,
+  because that would have been tuning on the test set.
+* Noise: stable down to about 3000 photons per cell, broken at 300.
+* Arc position: at 30 degrees, phantom `tc` ranges from 0.77 to 0.96.
+* The gallery shows a failure not anticipated earlier: on `06c` and `07b` thin crescents at the rim of the disc are removed. The rim carries no
+  total-variation penalty, so nothing discourages this.
+
+## 13. Final state
+
+All 13 unit tests pass, both data archives verify against their checksums, and every figure is drawn by `s09_figures.m` from the saved tables.
+
+**What the project achieved**
+
+* A complete fan-beam reconstruction chain in MATLAB, checked against exact answers and an independent reference.
+* Scores above the third-placed challenge entry at all seven levels without training data.
+* A measured confirmation that the errors sit at the edge orientations that theory marks as invisible.
