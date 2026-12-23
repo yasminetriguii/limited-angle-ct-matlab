@@ -3,6 +3,7 @@ function cfg = defaultConfig()
 cfg.lambda    = 0.03;          % TV weight per view and per mm
 cfg.ratio     = 1;             % penalty along the beam / across the beam
 cfg.gamma     = [0 0.1 0.2];   % concave penalty per view and per mm^2
+cfg.weight    = 1;             % 1: weight rays by photon statistics, 0: uniform
 cfg.iters     = 400;           % PDHG iterations per pass, coarse grid
 cfg.tol       = 1e-4;          % relative change that ends a pass
 cfg.viewStep  = 2;             % use every second view (1 degree spacing)

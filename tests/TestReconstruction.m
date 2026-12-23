@@ -88,6 +88,11 @@ classdef TestReconstruction < matlab.unittest.TestCase
             x = solveBinaryTV(speye(2), b, sparse(4,2), o);
             tc.verifyEqual(x, [0; 1], 'AbsTol', 1e-3);
         end
+        function clippedArcIsRejected(tc)
+            ct.parameters.angles = 0:0.5:360; ct.sinogram = zeros(4, 721);
+            r = limitArc(ct, 300, 60); tc.verifySize(r.sinogram, [4 121]);
+            tc.verifyError(@() limitArc(ct, 335, 60), ?MException);
+        end
         function mccKnownValues(tc)
             G = [1 1 0 0];
             tc.verifyEqual(mccScore(G, G), 1);
