@@ -32,7 +32,7 @@ prior, but the data do not fix them. `s06_illposedness.m` measures the same effe
 
 For a homogeneous object and a spectrum $w(E)$ the log-attenuation is $p(L)=-\log\int w(E)e^{-\mu(E)L}\,dE$. Differentiating,
 
-$$ p'(L)=\langle\mu\rangle_L>0,\qquad p''(L)=-\operatorname{Var}_L(\mu)\le 0 , $$
+$$ p'(L)=\langle\mu\rangle_L>0,\qquad p''(L)=-\mathrm{Var}_L(\mu)\le 0 , $$
 
 where the mean and variance use the spectrum transmitted through depth $L$. So $p$ is increasing and concave, and its
 inverse $L(p)$ is increasing and convex. The inverse is modelled as $L(p)=\sum_{k=1}^{4}c_kp^k$ with $c_k\ge0$, which
@@ -58,11 +58,11 @@ enters as a soft constraint $\sqrt{w_R}\,(R-R_0)=0$. Three passes with a $4\sigm
 
 ## 5. Reconstruction
 
-$$ \min_{x\in[0,1]^n}\ \tfrac12\lVert W^{1/2}(Ax-b)\rVert_2^2+\lambda\sum_i\big\lVert\operatorname{diag}(\sqrt{r},1/\sqrt{r})\,Q_\phi(\nabla x)_i\big\rVert_2+\gamma\sum_ix_i(1-x_i) $$
+$$ \min_{x\in[0,1]^n}\ \tfrac12\lVert W^{1/2}(Ax-b)\rVert_2^2+\lambda\sum_i\big\lVert\mathrm{diag}(\sqrt{r},1/\sqrt{r})\,Q_\phi(\nabla x)_i\big\rVert_2+\gamma\sum_ix_i(1-x_i) $$
 
 * $Q_\phi$ rotates the gradient so that its first component runs along the central ray. The ratio $r$ sets how strongly a jump
   along the beam is penalised compared with a jump across it.
-* $W$ is either the identity or the photon-statistics weight. For $N$ counts, $\operatorname{Var}(-\log N)\approx1/N\propto e^{p}$, so
+* $W$ is either the identity or the photon-statistics weight. For $N$ counts, $\mathrm{Var}(-\log N)\approx1/N\propto e^{p}$, so
   the statistical weight is $e^{-p}$.
 * The last term is zero for $x_i\in\{0,1\}$ and largest at $1/2$.
 * Pixels outside the fitted disc are air. They are removed from the unknowns.
